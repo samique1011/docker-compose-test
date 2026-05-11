@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+    postgres:
+      image: postgres
+      container_name: postgres_db
+      ports:
+        - "5432:5432"
+      environment:
+        POSTGRES_PASSWORD: shine
+
+    backend_app:
+      build:
+        context: ./
+        dockerfile: Dockerfile
+      container_name: my_express_app
+      ports:
+        - "3000:3000"
+      environment:
+        DATABASE_URL: postgresql://postgres:shine@postgres:5432/Week27
+      depends_on:
+        - postgres
